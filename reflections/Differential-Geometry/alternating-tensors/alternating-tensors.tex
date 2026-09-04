@@ -1,0 +1,445 @@
+\documentclass{article}
+\input{preamble}
+
+\begin{document}
+
+\maketitle
+\section*{Metadata}
+
+\noindent\textbf{Primary Source}\\
+John M. Lee,
+\emph{Introduction to Smooth Manifolds}, Chapter 14.
+
+\bigskip
+
+\noindent\textbf{Course Context}\\
+MA 333: Riemannian Geometry,
+Prof.\ Ved Datar,
+Indian Institute of Science, Bengaluru.
+
+\bigskip
+
+\noindent\textbf{Area}\\
+Differential Geometry / Differential Forms
+
+\bigskip
+
+\noindent\textbf{Type}\\
+Personal study notes and mathematical exposition.
+
+\bigskip
+
+\noindent\textbf{Status}\\
+Personal exposition containing independently written explanations,
+proofs, and geometric interpretations developed while studying
+alternating tensors and differential forms.
+
+\bigskip
+
+\noindent\textbf{Date}\\
+September 2026
+
+\bigskip
+
+\noindent\textbf{Purpose}\\
+To develop a rigorous geometric understanding of alternating covariant
+tensors, particularly their relation to dimension, orientation,
+linear dependence, and oriented volume, and to build the foundations
+needed for differential forms and their later applications in
+Riemannian geometry.
+\section{Introduction}
+Alternating $k$-tensors are extremely important multilinear objects for measuring oriented infinitesimal $k$-volume on smooth manifolds. This special covariant $k$-tensor is fundamentally different from an ordinary covariant tensor. An ordinary covariant \(k\)-tensor is a multilinear functional. It can be represented by the map
+\[
+T:V^k\rightarrow\mathbb{R}.
+\]
+A Riemannian metric is a special type of symmetric covariant \(2\)-tensor
+that measures lengths and angles.
+where \(V\) is a vector space and \(T\) is a \(k\)-linear map,
+that is, linear in each of its \(k\) arguments. For an ordinary covariant \(k\)-tensor, there is in general no prescribed
+relation between the functional values obtained by permuting its arguments. Also, the vector arguments could be linearly dependent or independent. 
+
+Alternating $k$-tensors are also multilinear objects, but with some special characterizations that distinguish them fundamentally from covariant $k$-tensors. The permutation of input vectors impact the output functional by a sign factor. Also, the two same input vectors nullify the alternating tensor output. One of the most fundamental difference with ordinary covariant $k$-tensor is the linear dependency of the vector inputs make the alternating tensor zero. The core geometric development from this defining characteristics of alternating tensor has been discussed in this article. 
+\begin{definition}[Alternating Tensor]
+For \(p\in M\), an alternating tensor is a special type of covariant
+\(k\)-tensor and a multilinear functional, where the input vectors are
+\(k\) tangent vectors. The multilinear mapping is defined as
+\[
+\alpha_p:(T_pM)^k\rightarrow\mathbb{R},
+\]
+where \(v_1,\ldots,v_k\in T_pM\). Moreover, interchanging any two
+arguments changes the sign:
+\[
+\alpha_p(v_1,\ldots,v_i,\ldots,v_j,\ldots,v_k)
+=
+-\alpha_p(v_1,\ldots,v_j,\ldots,v_i,\ldots,v_k).
+\]
+The space of such alternating covariant \(k\)-tensors is denoted by
+\[
+\Lambda^k(T_p^*M),
+\]
+and hence
+\[
+\alpha_p\in\Lambda^k(T_p^*M).
+\]
+\end{definition}
+The explicit use of tangent vectors as input, is due to the fact that tangent space is a natural vector space on a manifold. The standard notation of the space for the alternating tensors is \( \alpha_p\in\Lambda^k(T_p^*M)\).
+\subsection{Dimensional Interpretation}
+
+Let \(M\) be a smooth manifold and let \(p\in M\). An alternating
+covariant \(k\)-tensor at \(p\),
+\[
+    \alpha_p \in \Lambda^k(T_p^*M),
+\]
+is a \(k\)-linear map
+\[
+    \alpha_p :
+    \underbrace{T_pM \times \cdots \times T_pM}_{k\text{ times}}
+    \longrightarrow \mathbb{R}.
+\]
+Geometrically, such a tensor can be viewed as detecting oriented
+\(k\)-dimensional information determined by \(k\) tangent directions
+at \(p\).
+
+\paragraph{Case \(k=1\).}
+For \(v_1\in T_pM\),
+\[
+    \alpha_p(v_1)\in\mathbb{R},
+    \qquad
+    \alpha_p:T_pM\longrightarrow\mathbb{R}.
+\]
+Thus, a covariant \(1\)-tensor (or covector) gives a linear scalar
+measurement of the tangent vector \(v_1\). In this case there is no
+nontrivial alternation condition, since there is only one argument.
+
+\paragraph{Case \(k=2\).}
+For \(v_1,v_2\in T_pM\),
+\[
+    \alpha_p(v_1,v_2)\in\mathbb{R},
+    \qquad
+    \alpha_p:T_pM\times T_pM\longrightarrow\mathbb{R}.
+\]
+Here \(\alpha_p\) is bilinear and alternating. Geometrically,
+\(\alpha_p(v_1,v_2)\) can be interpreted as an oriented infinitesimal
+area measurement associated with the parallelogram spanned by
+\(v_1\) and \(v_2\). Reversing the order of the vectors reverses the
+orientation:
+\[
+    \alpha_p(v_2,v_1)=-\alpha_p(v_1,v_2).
+\]
+If \(v_1\) and \(v_2\) are linearly dependent, the corresponding
+two-dimensional parallelogram degenerates, and
+\[
+    \alpha_p(v_1,v_2)=0.
+\]
+
+\paragraph{Case \(k=3\).}
+For \(v_1,v_2,v_3\in T_pM\),
+\[
+    \alpha_p(v_1,v_2,v_3)\in\mathbb{R},
+\]
+where
+\[
+    \alpha_p:
+    T_pM\times T_pM\times T_pM
+    \longrightarrow\mathbb{R}.
+\]
+The value \(\alpha_p(v_1,v_2,v_3)\) can be interpreted geometrically
+as an oriented infinitesimal volume measurement associated with the
+parallelepiped determined by the three tangent vectors. If the three
+vectors are linearly dependent, this three-dimensional volume
+degenerates and the alternating tensor vanishes on them.
+
+\paragraph{General case.}
+More generally, for
+\[
+    v_1,\ldots,v_k\in T_pM,
+\]
+an alternating \(k\)-tensor
+\[
+    \alpha_p\in\Lambda^k(T_p^*M)
+\]
+assigns the scalar
+\[
+    \alpha_p(v_1,\ldots,v_k)\in\mathbb{R}.
+\]
+Geometrically, this value may be regarded as an oriented
+\(k\)-dimensional infinitesimal measurement of the parallelepiped
+spanned by \(v_1,\ldots,v_k\). In particular,
+\[
+    v_1,\ldots,v_k \text{ linearly dependent}
+    \quad\Longrightarrow\quad
+    \alpha_p(v_1,\ldots,v_k)=0.
+\]
+Thus, alternating \(k\)-tensors naturally detect genuinely
+\(k\)-dimensional oriented information in the tangent space.
+\subsection{Why Alternation Detects Dimension?}
+The core of this answer lies in the fact that \(k\)linearly dependent vector inputs produce zero functional value of alternating covariant $k$-tensors. The proof is the following:
+
+
+\begin{proposition}
+Let
+\[
+\alpha_p\in\Lambda^k(T_p^*M).
+\]
+If \(v_1,\ldots,v_k\in T_pM\) are linearly dependent, then
+\[
+\alpha_p(v_1,\ldots,v_k)=0.
+\]
+\end{proposition}
+
+\begin{proof}
+    For \(p\in M\), consider tangent vectors \(v_1,\cdots, v_k\in T_pM\) are linearly dependent and 
+    \[
+    v_k=c_1v_1+\cdots+c_{k-1}v_{k-1},
+    \qquad
+    c_1,\ldots,c_{k-1}\in\mathbb R.
+    \]
+     Then the alternate $k$-covariant tensor functional is:
+    \begin{align*}
+        \alpha(v_1,\cdots,v_k)&=\alpha(v_1,\cdots,c_1v_1+\cdots+c_{k-1}v_{k-1})\\
+        &=c_1\alpha(v_1,v_1,\cdots)+\cdots c_{k-1}\alpha(\cdots,v_{k-1},v_{k-1})\\
+        &=0+\cdots+0\\
+        &=0    
+    \end{align*}
+    The equality to $0$ is due to the property of alternating tensor that if two arguments are equal, then the alternating tensor becomes 0. 
+
+    This shows that if input tangent vectors are linearly dependent, then alternating tensor vanishes. 
+\end{proof}
+The above proof guarantees that if
+\[
+\alpha(v_1,\ldots,v_k)\neq0,
+\]
+then \(v_1,\ldots,v_k\) must be linearly independent. This automatically claims that for alternating covariant $k$-tensor, $k$-directions must span $k$-dimensions. This preservation of $k$ linearly independent directions is what gives the $k$-volume. Thus, alternation perfectly captures dimension. 
+\subsection{Why Linear Dependence Geometrically Corresponds to Collapsed Volume?}
+The previous subsection explains that linearly dependent input vectors provide zero functional value of alternating tensor. This directly implies that oriented \(k\)-volume is associated with \(k\) linearly independent vectors. A simple geometric interpretation is that for \(k=2\), if both the vectors are linearly dependent, then they are representing a line. Area of a line is zero, thus 2-form oriented area collapses to zero. Similarly, extending to any general \(k\), the oriented \(k\)-volume collapses to zero if the tangent vectors are linearly dependent. 
+\subsection{Why Is the Sign Change Geometrically Natural?}
+
+The sign change in an alternating tensor is not merely an algebraic
+convention; it reflects the orientation of the geometric object
+determined by its arguments.
+
+Consider first an alternating covariant \(2\)-tensor
+\[
+    \alpha_p \in \Lambda^2(T_p^*M),
+\]
+and let \(v_1,v_2\in T_pM\). The ordered pair
+\[
+    (v_1,v_2)
+\]
+determines an oriented parallelogram in the tangent space \(T_pM\).
+If the order of the two vectors is reversed, then
+\[
+    (v_1,v_2)\longmapsto(v_2,v_1),
+\]
+the underlying parallelogram has not changed: its geometric size is
+the same. What has changed is its \emph{orientation}. Consequently,
+an alternating tensor satisfies
+\[
+    \alpha_p(v_2,v_1)
+    =
+    -\alpha_p(v_1,v_2).
+\]
+Thus, the magnitude of the measurement is preserved while its sign
+records the reversal of orientation.
+
+More generally, for
+\[
+    \alpha_p\in\Lambda^k(T_p^*M),
+\]
+interchanging any two arguments reverses the orientation of the
+ordered \(k\)-tuple. Accordingly,
+\[
+    \alpha_p(v_1,\ldots,v_i,\ldots,v_j,\ldots,v_k)
+    =
+    -\alpha_p(v_1,\ldots,v_j,\ldots,v_i,\ldots,v_k).
+\]
+Equivalently, for any permutation \(\sigma\in S_k\),
+\[
+    \alpha_p
+    \bigl(
+        v_{\sigma(1)},\ldots,v_{\sigma(k)}
+    \bigr)
+    =
+    \operatorname{sgn}(\sigma)\,
+    \alpha_p(v_1,\ldots,v_k).
+\]
+Hence even permutations preserve the orientation and the value of
+the alternating tensor, whereas odd permutations reverse both the
+orientation and the sign.
+
+\paragraph{Why repeated arguments give zero.}
+
+The alternating property immediately explains another fundamental
+feature. Suppose that two arguments are equal. For example,
+\[
+    \alpha_p(v,v).
+\]
+Interchanging these two arguments does not change the ordered input,
+because the two vectors are identical. On the other hand, alternation
+requires the value to change sign:
+\[
+    \alpha_p(v,v)
+    =
+    -\alpha_p(v,v).
+\]
+Therefore,
+\[
+    2\alpha_p(v,v)=0,
+\]
+and hence
+\[
+    \boxed{\alpha_p(v,v)=0.}
+\]
+
+The same argument applies to an alternating \(k\)-tensor whenever
+two of its arguments coincide:
+\[
+    \alpha_p(v_1,\ldots,v_i,\ldots,v_i,\ldots,v_k)=0.
+\]
+
+There is also a geometric interpretation of this vanishing. Two
+identical tangent vectors cannot provide two independent directions.
+Thus the corresponding \(k\)-dimensional parallelepiped degenerates:
+it fails to span a genuinely \(k\)-dimensional region. Its
+\(k\)-dimensional oriented measurement must therefore vanish.
+
+More generally, as already discussed in subsection 1.2, multilinearity together with alternation implies
+\[
+    v_1,\ldots,v_k \text{ linearly dependent}
+    \quad\Longrightarrow\quad
+    \alpha_p(v_1,\ldots,v_k)=0.
+\]
+
+Therefore, the sign change and the vanishing on linearly dependent
+vectors express two aspects of the same geometric principle:
+an alternating \(k\)-tensor detects the orientation and
+\(k\)-dimensional nondegeneracy of an ordered collection of tangent
+vectors.
+\subsection{The Determinant as a Natural Example of Alternation}
+
+The determinant provides a natural example that captures the defining
+properties of an alternating tensor. Consider the case \(k=2\), with
+two vectors
+\[
+v=
+\begin{pmatrix}
+v_1\\
+v_2
+\end{pmatrix},
+\qquad
+w=
+\begin{pmatrix}
+w_1\\
+w_2
+\end{pmatrix}
+\in\mathbb{R}^2.
+\]
+Placing these vectors as the columns of a matrix, we obtain
+\[
+\det(v,w)
+=
+\begin{vmatrix}
+v_1 & w_1\\
+v_2 & w_2
+\end{vmatrix}
+=
+v_1w_2-v_2w_1.
+\]
+
+If the order of the two vectors is interchanged, then
+\[
+\det(w,v)
+=
+\begin{vmatrix}
+w_1 & v_1\\
+w_2 & v_2
+\end{vmatrix}
+=
+w_1v_2-w_2v_1.
+\]
+Therefore,
+\[
+\boxed{\det(v,w)=-\det(w,v).}
+\]
+Thus, interchanging the two vector arguments preserves the magnitude
+of the determinant but reverses its sign. Geometrically, the
+parallelogram spanned by \(v\) and \(w\) remains the same, while its
+orientation is reversed. This is precisely the sign-change property
+of an alternating tensor.
+
+Now consider the case in which both arguments are the same vector:
+\[
+\det(v,v)
+=
+\begin{vmatrix}
+v_1 & v_1\\
+v_2 & v_2
+\end{vmatrix}
+=
+v_1v_2-v_2v_1
+=
+0.
+\]
+Hence,
+\[
+\boxed{\det(v,v)=0.}
+\]
+From the matrix point of view, this occurs because the determinant of
+a matrix with two identical columns is zero. Geometrically, the two
+identical vectors provide only one independent direction and therefore
+cannot span a two-dimensional parallelogram of nonzero area.
+
+More generally, for \(v,w\in\mathbb{R}^2\),
+\[
+\det(v,w)=0
+\quad\Longleftrightarrow\quad
+v\text{ and }w\text{ are linearly dependent}.
+\]
+Consequently,
+\[
+v,w\text{ linearly independent}
+\quad\Longleftrightarrow\quad
+\det(v,w)\neq0.
+\]
+Thus, a nonzero determinant detects the presence of two independent
+directions and therefore a genuinely two-dimensional region.
+
+The determinant therefore brings together the geometric properties
+discussed in the previous sections:
+\[
+\begin{array}{ccl}
+\text{interchanging }v,w
+&\Longrightarrow&
+\text{sign reversal},\\[1mm]
+v=w
+&\Longrightarrow&
+\det(v,v)=0,\\[1mm]
+v,w\text{ linearly dependent}
+&\Longrightarrow&
+\det(v,w)=0.
+\end{array}
+\]
+At the same time, \(\lvert\det(v,w)\rvert\) gives the area of the
+parallelogram spanned by \(v\) and \(w\), while the sign of
+\(\det(v,w)\) records its orientation. Hence the determinant is a
+concrete model for understanding why alternating tensors naturally
+encode oriented dimensional information.
+\subsection{From Alternating Tensors to Differential Forms}
+
+So far, the discussion has been pointwise. At each \(p\in M\), an
+alternating covariant \(k\)-tensor is an element
+\[
+\alpha_p\in\Lambda^k(T_p^*M).
+\]
+If such tensors are chosen smoothly as \(p\) varies over \(M\), they
+form a smooth section of the bundle \(\Lambda^k(T^*M)\):
+\[
+\alpha\in\Gamma(\Lambda^kT^*M).
+\]
+Such a smooth alternating covariant \(k\)-tensor field is called a
+\emph{differential \(k\)-form}, and the space of differential
+\(k\)-forms is denoted by
+\[
+\Omega^k(M)=\Gamma(\Lambda^kT^*M).
+\]
+\end{document}
